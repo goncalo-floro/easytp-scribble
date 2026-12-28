@@ -145,7 +145,7 @@ globalThis.Reader = (() => {
     for (const line of lines(big, crumbs, w, h, touching)) {
       const wide = line.x1 - line.x0 + 1, high = line.y1 - line.y0 + 1, many = line.parts.filter(q => box(q).h > high * .3).length; if (many < 2 && wide < high * 1.5) { line.single = true; }
       const got = globalThis.Letters ? Letters.read(strip(line, id, far, w, label), known.map(k => k[1])) : { text: "", sure: 0 }, bare = plain(got.text).replace(/ /g, "");
-      if (!bare || /^(.)\1*$/.test(bare) && (bare.length > 1 || !/[a-z0-9]/.test(bare) || line.single) || got.sure < (line.single ? .9 : many > 2 ? .3 : .55)) continue;
+      if (!bare || /^(.)\1*$/.test(bare) && (bare.length > 1 || !/[a-z0-9]/.test(bare) || line.single) || got.sure < (line.single ? .9 : many > 2 ? .3 : .55) || got.sure < .7 && /[^\p{L}\p{N} -]/u.test(got.text)) continue;
       line.parts.forEach(q => used.add(q)); texts.push({ line, text: got.text, sure: got.sure });
     }
     const elements = join(used).filter(q => !texts.some(t => inside(q, t.line) > .8 && box(q).h < (t.line.y1 - t.line.y0) * .8) && (box(q).w > 3 && box(q).h > 1 || box(q).h > 3)).map(q => { const c = colors[q.fill ?? q.color].at, s = shapeOf(q, id, w); return { part: q, ...s, rgb: c, color: colorName(c), x0: q.x0, y0: q.y0, x1: q.x1, y1: q.y1 }; });

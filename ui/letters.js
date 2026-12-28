@@ -41,11 +41,13 @@ globalThis.Letters = (() => {
   }
   /** words são os nomes que se esperam: se um deles servir quase tão bem como o que se leu, fica esse. */
   function read(strip, words = []) {
-    const rows = look(strip); let text = "", last = 0, sum = 0, n = 0, best = 0;
-    for (const row of rows) { let k = 0; for (let i = 1; i < COUNT; i++) if (row[i] > row[k]) k = i; best += row[k]; if (k && k !== last) { text += CHARS[k - 1]; sum += Math.exp(row[k]); n++; } last = k; }
+    const rows = look(strip); let text = "", last = 0, sum = 0, n = 0, best = 0, first = 0, end = 0;
+    for (const [at, row] of rows.entries()) { let k = 0; for (let i = 1; i < COUNT; i++) if (row[i] > row[k]) k = i; best += row[k]; if (k && k !== last) { text += CHARS[k - 1]; sum += Math.exp(row[k]); if (!n++) first = at; end = at; } last = k; }
     text = text.replace(/\s+/g, " ").trim(); let sure = n ? sum / n : 0;
     const bare = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), same = !words.includes(text) && text === bare(text) && words.find(w => bare(w) === bare(text)); // só falhou o acento
     if (same) return { text: same, sure };
+    const each = n > 2 ? (end - first) / (n - 1) : 0, more = each && rows.length - 1 - end > each * .8 && words.find(w => w.length === text.length + 1 && bare(w).startsWith(bare(text))); // sobrou tinta no fim: falta uma letra
+    if (more) return { text: more, sure: Math.min(sure, .9) };
     if (words.length && n) { let pick = null, top = -Infinity; for (const w of words) { const off = Math.abs(w.length - text.length); if (off > (text.length < 3 ? text.length - 1 : Math.max(2, text.length * .4))) continue; const s = score(rows, w) - off * 1.5; if (s > top) { top = s; pick = w; } } const lost = (best - top) / Math.max(1, pick?.length ?? 1); if (pick && lost < 1.7) { if (pick.toLowerCase() !== text) sure = Math.min(.95, Math.max(sure, Math.exp(-lost * .5))); text = pick; } }
     return { text, sure };
   }
