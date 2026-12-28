@@ -150,6 +150,12 @@ globalThis.Reader = (() => {
     }
     const elements = join(used).filter(q => !texts.some(t => inside(q, t.line) > .8 && box(q).h < (t.line.y1 - t.line.y0) * .8) && (box(q).w > 3 && box(q).h > 1 || box(q).h > 3)).map(q => { const c = colors[q.fill ?? q.color].at, s = shapeOf(q, id, w); return { part: q, ...s, rgb: c, color: colorName(c), x0: q.x0, y0: q.y0, x1: q.x1, y1: q.y1 }; });
     texts.sort((a, b) => a.line.y0 - b.line.y0 || a.line.x0 - b.line.x0); texts.forEach((t, i) => { t.id = i + 1; Object.assign(t, { x0: t.line.x0, y0: t.line.y0, x1: t.line.x1, y1: t.line.y1 }); if (names[t.id] !== undefined) { t.text = names[t.id]; t.sure = 1; } });
+    // Uma letra que toca noutra coisa sai da palavra: "inimi" e, ao lado, um "g" e um "o" perdidos. Se juntos derem um nome conhecido, é esse
+    for (const t of texts) {
+      const own = plain(t.text), high = t.y1 - t.y0 + 1, ink = colors[t.line.color]?.at; if (!ink || own.length < 2 || names[t.id] !== undefined || known.some(k => k[0] === own)) continue;
+      for (const side of [1, -1]) { let { x0, x1 } = t; const lost = []; for (;;) { const e = elements.find(e => !e.gone && !lost.includes(e) && Math.hypot(e.rgb[0] - ink[0], e.rgb[1] - ink[1], e.rgb[2] - ink[2]) < 70 && e.y1 - e.y0 < high * 1.8 && e.x1 - e.x0 < high * 1.5 && Math.min(e.y1, t.y1) - Math.max(e.y0, t.y0) > .4 * Math.min(high, e.y1 - e.y0 + 1) && (side > 0 ? e.x0 > x1 - 3 && e.x0 - x1 < high * .6 : e.x1 < x0 + 3 && x0 - e.x1 < high * .6)); if (!e || lost.length > 7) break; lost.push(e); x0 = Math.min(x0, e.x0); x1 = Math.max(x1, e.x1); }
+        const word = lost.length && known.find(([k]) => (side > 0 ? k.startsWith(own) : k.endsWith(own)) && k.length > own.length && k.length - own.length <= lost.length + 1); if (word) { t.text = word[1]; Object.assign(t, { x0, x1 }); lost.forEach(e => { e.gone = true; }); break; } }
+    }
     attach(elements, texts, w, h);
     const out = o => ({ x: Math.round(o.x0 * by), y: Math.round(o.y0 * by), w: Math.round((o.x1 - o.x0 + 1) * by), h: Math.round((o.y1 - o.y0 + 1) * by) }), order = elements.filter(e => !e.gone).sort((a, b) => a.y0 - b.y0 || a.x0 - b.x0);
     order.forEach((e, i) => { e.id = i + 1; });
@@ -212,8 +218,9 @@ globalThis.Reader = (() => {
   function map(result, letters, { cols = 40, solid = "#=", say } = {}) {
     const unit = result.width / cols, rows = Math.max(1, Math.round(result.height / unit)), grid = Array.from({ length: rows }, () => Array(cols).fill("."));
     const list = result.elements.map(e => [e, letters[nameOf(e, say)]]).filter(([, l]) => l).sort((a, b) => solid.includes(b[1]) - solid.includes(a[1]));
+    const sorted = f => list.filter(([, l]) => solid.includes(l)).map(([e]) => f(e)).sort((a, b) => a - b), tops = sorted(e => e.y), ends = sorted(e => e.y + e.h), level = (y, list = tops) => list.find(t => y - t < unit * .6); // uma folha torta não faz degraus no chão
     for (const [e, l] of list) {
-      if (solid.includes(l)) { const x0 = Math.round(e.x / unit), x1 = Math.max(x0 + 1, Math.round((e.x + e.w) / unit)), y0 = clamp(Math.round(e.y / unit), 0, rows - 1), y1 = l === "=" ? y0 + 1 : Math.max(y0 + 1, Math.round((e.y + e.h) / unit)); // de uma prancha só conta a parte de cima
+      if (solid.includes(l)) { const x0 = Math.round(e.x / unit), x1 = Math.max(x0 + 1, Math.round((e.x + e.w) / unit)), y0 = clamp(Math.round(level(e.y) / unit), 0, rows - 1), y1 = l === "=" ? y0 + 1 : Math.max(y0 + 1, Math.round(level(e.y + e.h, ends) / unit)); // de uma prancha só conta a parte de cima
         for (let y = y0; y < Math.min(rows, y1); y++) for (let x = Math.max(0, x0); x < Math.min(cols, x1); x++) grid[y][x] = l; }
       else { let x = clamp(Math.floor((e.x + e.w / 2) / unit), 0, cols - 1), y = clamp(Math.floor((e.y + e.h - unit * .3) / unit), 0, rows - 1); while (y > 0 && solid.includes(grid[y][x])) y--; grid[y][x] = l; }
     }
