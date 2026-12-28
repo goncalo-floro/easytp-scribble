@@ -1,0 +1,35 @@
+{
+ "paint.png": {
+  "jogador": 1,
+  "moeda": 6,
+  "plataforma": 3,
+  "inimigo": 2,
+  "saída": 1,
+  "chão": 2
+ },
+ "papel.jpg": {
+  "jogador": 1,
+  "moeda": 5,
+  "plataforma": 3,
+  "inimigo": 2,
+  "espinhos": 1,
+  "saída": 1,
+  "chão": 2
+ },
+ "legenda.png": {
+  "chão": 1,
+  "plataforma": 2,
+  "moeda": 6,
+  "espinho": 2,
+  "herói": 1
+ },
+ "site.png": {
+  "menu": 1,
+  "título": 1,
+  "imagem": 1,
+  "botão": 1,
+  "cartão": 1,
+  "galeria": 1,
+  "rodapé": 1
+ }
+}
