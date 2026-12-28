@@ -4,7 +4,7 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 
 ### [▶ Abrir o Level Design](https://goncalo-floro.github.io/easytp-leveldesign/)
 
-![Uma fotografia de um papel, com cada coisa separada e com o nome dela](demo/interface.png)
+![Um desenho com cada coisa separada e com o nome dela](demo/interface.png)
 
 ## O que traz
 
