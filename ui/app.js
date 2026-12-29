@@ -6,9 +6,10 @@ const things = () => App.result.elements, nameOf = e => Reader.nameOf(e, saying)
 const pencil = name => PENCILS[Math.max(0, [...new Set(things().map(nameOf))].indexOf(name)) % PENCILS.length];
 let source = null; // a imagem, já aberta
 
-async function openImage(url) {
+async function openImage(url, was) {
   const img = new Image(); img.src = url; await img.decode(); const most = 2400, z = Math.min(1, most / Math.max(img.naturalWidth, img.naturalHeight)), c = el("canvas", { width: Math.round(img.naturalWidth * z), height: Math.round(img.naturalHeight * z) }), g = c.getContext("2d", { willReadFrequently: true });
-  g.drawImage(img, 0, 0, c.width, c.height); return { url, canvas: c, g, width: c.width, height: c.height };
+  g.drawImage(img, 0, 0, c.width, c.height); if (!was || was.width !== c.width || was.height !== c.height) url = Reader.upright(c, url); // um trabalho guardado antes de haver isto fica como estava
+  return { url, canvas: c, g, width: c.width, height: c.height };
 }
 async function look(url, file) {
   const work = $("work"); work.className = "looking"; work.replaceChildren(el("p", { role: "status" }, L("A olhar para o desenho...", "Looking at the drawing..."))); await new Promise(r => setTimeout(r, 60));

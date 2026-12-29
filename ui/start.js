@@ -20,7 +20,7 @@ easytp.ready.then(async ({ lang: wanted, draft }) => {
   addEventListener("drop", event => { if (!holds(event)) return; event.preventDefault(); document.body.classList.remove("over"); const file = [...event.dataTransfer.files].find(f => /^image\//.test(f.type)); if (file) look(URL.createObjectURL(file), ""); });
   let saved = null; try { const d = draft && JSON.parse(draft); if (d?.result?.elements) saved = d; } catch { /* um rascunho estragado não impede de começar */ }
   document.body.classList.add("ready");
-  if (saved) { App.result = saved.result; App.file = saved.file; App.cols = saved.cols ?? 40; App.last = snapshot(); try { source = await openImage(new URL(saved.file.startsWith("sample:") ? `samples/${saved.file.slice(7)}` : easytp.url(saved.file), document.baseURI).href); } catch { notice(L("A imagem já não está onde estava, mas os nomes ficaram guardados.", "The picture isn't where it was, but the names were kept.")); } }
+  if (saved) { App.result = saved.result; App.file = saved.file; App.cols = saved.cols ?? 40; App.last = snapshot(); try { source = await openImage(new URL(saved.file.startsWith("sample:") ? `samples/${saved.file.slice(7)}` : easytp.url(saved.file), document.baseURI).href, saved.result); } catch { notice(L("A imagem já não está onde estava, mas os nomes ficaram guardados.", "The picture isn't where it was, but the names were kept.")); } }
   refresh();
   Tutorial.setup({ button: $("help"), lang, key: "leveldesign-tutorial", page: () => "drawing", steps: tutorialSteps, seen: saved?.seen, save: () => { if (App.result) save(); }, blocked: () => !App.result, changed: on => { if (!on) notice(L("Tutorial desligado. Liga-o outra vez quando quiseres.", "Tutorial off. Turn it on again whenever you like.")); } });
 });

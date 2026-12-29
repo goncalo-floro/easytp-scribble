@@ -20,9 +20,10 @@ const pairs = list => Object.fromEntries((list ?? []).flatMap(t => t.split(","))
 
 function look() {
   if (!file || !existsSync(file)) stop(say(`Não encontro ${file ?? "a imagem"}`, `Can't find ${file ?? "the picture"}`));
-  let image; try { image = picture(readFileSync(file)); } catch { stop(say(`Não consigo abrir ${file}. Dá um PNG ou um JPG`, `Can't open ${file}. Give a PNG or a JPG`)); }
+  let image; try { image = Reader.straighten(picture(readFileSync(file))); } catch { stop(say(`Não consigo abrir ${file}. Dá um PNG ou um JPG`, `Can't open ${file}. Give a PNG or a JPG`)); }
   const names = pairs(values.names), byText = Object.fromEntries(Object.entries(names).filter(([k]) => /^\d+$/.test(k))), result = Reader.read(image, { words: [...Words.all, ...(values.words ?? "").split(",").map(w => w.trim()).filter(Boolean)], names: byText });
   for (const e of result.elements) { const n = Reader.nameOf(e, say); if (names[n]) e.name = names[n]; } // também se pode dar nome ao que não tinha: --names "red circle=enemy"
+  if (!result.elements.length) console.error(say("aviso  não encontrei nada neste desenho. Experimenta uma imagem com mais luz, ou com traços mais fortes", "warning  I found nothing in this drawing. Try a picture with more light, or stronger lines"));
   return [image, result];
 }
 /** Os textos em que não se confia: uma IA só precisa de ver este recorte pequeno, e não o desenho. */
