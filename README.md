@@ -1,8 +1,8 @@
-# Level Design
+# Rabisco
 
-Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que olha para um desenho e o passa a palavras. Separa cada coisa, lê o que escreveste à mão, e usa esses textos como nomes.
+Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que olha para um desenho e o passa a palavras. Separa cada coisa, lê o que escreveste à mão, e usa esses textos como nomes. Serve para o que desenhares: um nível, uma página, um esquema.
 
-### [▶ Abrir o Level Design](https://goncalo-floro.github.io/easytp-leveldesign/)
+### [▶ Abrir o Rabisco](https://goncalo-floro.github.io/easytp-scribble/)
 
 ![Um desenho com cada coisa separada e com o nome dela](demo/interface.png)
 
@@ -19,14 +19,14 @@ Já vem dentro do [Platformer](https://github.com/goncalo-floro/easytp-platforme
 ## Usar
 
 ```bash
-easytp install goncalo-floro/easytp-leveldesign
-easytp leveldesign                       # abre a interface
+easytp install goncalo-floro/easytp-scribble
+easytp scribble                       # abre a interface
 ```
 
 Ou sem a app:
 
 ```bash
-npx github:goncalo-floro/easytp-leveldesign map desenho.jpg --cols 40
+npx github:goncalo-floro/easytp-scribble map desenho.jpg --cols 40
 ```
 
 ## Para uma IA

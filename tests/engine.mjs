@@ -22,9 +22,9 @@ for (const [name, image] of [["mais escuro", dim], ["metade do tamanho", half]])
 for (const [w, h, f] of [[1, 1, () => 0], [40, 40, () => 255], [300, 200, () => Math.random() * 255], [500, 2, i => i % 7 * 30]]) { const data = Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => i % 4 === 3 ? 255 : f(i)); const r = Reader.read({ width: w, height: h, data }, { words: Words.all }); Reader.map(r, {}, { cols: 20 }); Reader.brief(r); }
 console.log("OK imagens sem nada");
 // o comando
-const home = mkdtempSync(path.join(tmpdir(), "leveldesign-")), run = (...a) => { const r = spawnSync("node", [path.join(HERE, "..", "leveldesign.mjs"), ...a], { encoding: "utf8", env: { ...process.env, LANG: "pt_PT.UTF-8" }, cwd: home }); return { code: r.status, text: r.stdout + r.stderr }; };
+const home = mkdtempSync(path.join(tmpdir(), "scribble-")), run = (...a) => { const r = spawnSync("node", [path.join(HERE, "..", "scribble.mjs"), ...a], { encoding: "utf8", env: { ...process.env, LANG: "pt_PT.UTF-8" }, cwd: home }); return { code: r.status, text: r.stdout + r.stderr }; };
 let r = run("map", at("legenda.png"), "--cols", "40"); assert.equal(r.code, 0, r.text); assert.match(r.text, /^#{40}$/m); assert.match(r.text, /o\.o/); assert.match(r.text, /P {2}herói/);
 r = run("read", at("paint.png"), "--names", "moeda=joia"); assert.match(r.text, /"joia": \{ "is": "yellow circle"/); JSON.parse(r.text.replace(/^(aviso|warning).*$/gm, ""));
 r = run("new", at("papel.jpg")); assert.equal(r.code, 0, r.text); for (const f of ["drawing.json", "map.txt", "README.md"]) assert.ok(existsSync(path.join(home, "papel", f)), f);
-assert.equal(run("read", "nada.png").code, 1); assert.match(run("help").text, /leveldesign\.mjs map/); console.log("OK comando");
+assert.equal(run("read", "nada.png").code, 1); assert.match(run("help").text, /scribble\.mjs map/); console.log("OK comando");
 if (wrong.length) { console.log(wrong.join("\n")); process.exit(1); }

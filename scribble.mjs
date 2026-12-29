@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lê um desenho sem abrir a interface. Uso: node leveldesign.mjs help
+// Lê um desenho sem abrir a interface. Uso: node scribble.mjs help
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

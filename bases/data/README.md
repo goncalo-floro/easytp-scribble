@@ -1,3 +1,3 @@
 # Desenho
 
-Cria este projeto na interface: `easytp leveldesign`.
+Cria este projeto na interface: `easytp scribble`.

@@ -1,10 +1,10 @@
 {
-  "name": "easytp-leveldesign",
-  "version": "0.1.2",
+  "name": "easytp-scribble",
+  "version": "0.2.0",
   "description": "Turn a drawing into a short list of named things and a map, reading handwriting offline",
-  "repository": "github:goncalo-floro/easytp-leveldesign",
-  "homepage": "https://goncalo-floro.github.io/easytp-leveldesign/",
+  "repository": "github:goncalo-floro/easytp-scribble",
+  "homepage": "https://goncalo-floro.github.io/easytp-scribble/",
   "type": "module",
-  "bin": { "easytp-leveldesign": "leveldesign.mjs" },
+  "bin": { "easytp-scribble": "scribble.mjs" },
   "engines": { "node": ">=20" }
 }

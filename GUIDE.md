@@ -1,12 +1,12 @@
-# Level Design: guia para quem trabalha sem abrir a interface
+# Rabisco: guia para quem trabalha sem abrir a interface
 
 Passa um desenho a palavras. **Não abras a imagem nem leias o código da ferramenta:** o comando vê-a por ti, lê a letra à mão, e responde em poucas linhas.
 
 ```bash
-node leveldesign.mjs read desenho.jpg             # as coisas, com nome, cor, forma e sítio
-node leveldesign.mjs read desenho.jpg --cols 40   # os sítios em quadrados, em vez de pontos
-node leveldesign.mjs map desenho.jpg --cols 40    # um mapa de letras, pronto para um nível
-node leveldesign.mjs new desenho.jpg PASTA        # guarda tudo numa pasta
+node scribble.mjs read desenho.jpg             # as coisas, com nome, cor, forma e sítio
+node scribble.mjs read desenho.jpg --cols 40   # os sítios em quadrados, em vez de pontos
+node scribble.mjs map desenho.jpg --cols 40    # um mapa de letras, pronto para um nível
+node scribble.mjs new desenho.jpg PASTA        # guarda tudo numa pasta
 ```
 
 Aceita PNG e JPG: fotografias de papel, desenhos feitos no computador e pixel art.
@@ -34,7 +34,7 @@ Por esta ordem: uma legenda (uma amostra com o nome à direita, em duas ou mais 
 Escreve um aviso com os números dos textos e faz um PNG pequeno só com eles. Abre **esse** ficheiro, e não o desenho, e corrige:
 
 ```bash
-node leveldesign.mjs map desenho.jpg --names 3=lava --names "círculo vermelho=inimigo"
+node scribble.mjs map desenho.jpg --names 3=lava --names "círculo vermelho=inimigo"
 ```
 
 `--words lava,trampolim` diz que palavras se esperam, e acerta mais. `--legend X=lava` escolhe a letra do mapa.
