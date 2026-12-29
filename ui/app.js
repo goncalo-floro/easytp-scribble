@@ -52,7 +52,7 @@ const mapRows = () => { const by = Export.letters([...new Set(things().map(nameO
 function mapView() {
   const [rows, by] = mapRows(), many = el("output", {}, String(App.cols)), text = el("pre", { tabIndex: 0, "aria-label": L("O mapa", "The map") }, ...paint(rows)), slide = el("input", { type: "range", min: 12, max: 80, value: App.cols, "aria-label": L("Quadrados ao comprido", "Squares across"), oninput: () => { App.cols = +slide.value; many.textContent = slide.value; text.style.setProperty("--cols", App.cols); text.replaceChildren(...paint(mapRows()[0])); touch(); } });
   text.style.setProperty("--cols", App.cols);
-  function paint(list) { const color = Object.fromEntries(Object.entries(by).map(([n, l]) => [l, pencil(n)])); return list.flatMap((row, i) => [...row.matchAll(/(.)\1*/g)].map(([run, c]) => { const s = el("span", {}, run); if (c !== ".") s.style.color = color[c]; else s.className = "none"; return s; }).concat(i < list.length - 1 ? "\n" : [])); }
+  function paint(list) { const color = Object.fromEntries(Object.entries(by).map(([n, l]) => [l, pencil(n)])); return list.flatMap((row, i) => [...row.matchAll(/(.)\1*/g)].map(([run, c]) => { const s = el("span", {}, run); if (c !== ".") s.style.color = `color-mix(in srgb, ${color[c]} 50%, var(--ink))`; else s.className = "none"; return s; }).concat(i < list.length - 1 ? "\n" : [])); }
   return el("div", { className: "sheet map" }, el("label", { className: "bar" }, el("span", {}, L("Quadrados ao comprido", "Squares across")), slide, many), text);
 }
 
