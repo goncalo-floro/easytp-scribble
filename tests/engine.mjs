@@ -35,6 +35,10 @@ for (const [name, image] of [["mesa de madeira", onTable([[250, 180], [1560, 240
 for (const file of Object.keys(want)) { const image = picture(readFileSync(at(file))); if (!/legenda/.test(file)) assert.equal(Reader.straighten(image), image, `${file} já está direito`); }
 // um telemóvel ao alto guarda a fotografia deitada, com uma nota a dizer para que lado se vira
 const jpg = readFileSync(at("papel.jpg")), note = Buffer.from("ffe1002245786966000049492a00080000000100120103000100000006000000000000000000".slice(0, 72), "hex"), side = picture(Buffer.concat([jpg.subarray(0, 2), note, jpg.subarray(2)])); assert.deepEqual([side.width, side.height], [paper.height, paper.width]); assert.equal(side.data[0], paper.data[(paper.height - 1) * paper.width * 4]); console.log("OK fotografia ao alto");
+// a mesma cor em formas diferentes, cheias e vazias
+const shapes = { width: 900, height: 300, data: new Uint8ClampedArray(900 * 300 * 4).fill(255) }, put = (x, y) => shapes.data.set([214, 45, 45], (y * 900 + x) * 4);
+for (let y = 0; y < 300; y++) for (let x = 0; x < 900; x++) { const r = Math.hypot(x - 100, y - 150), q = Math.hypot(x - 700, y - 150); if (r < 60 || q < 60 && q > 52 || x > 240 && x < 360 && y > 90 && y < 210 || y > 90 && y < 210 && Math.abs(x - 500) < (y - 90) / 2) put(x, y); }
+assert.deepEqual(Reader.read(shapes).elements.map(e => Reader.nameOf(e, pt => pt)).sort(), ["círculo vermelho", "círculo vermelho vazio", "retângulo vermelho", "triângulo vermelho"]); console.log("OK formas");
 // o que não é um desenho não rebenta
 for (const [w, h, f] of [[1, 1, () => 0], [40, 40, () => 255], [300, 200, () => Math.random() * 255], [500, 2, i => i % 7 * 30]]) { const data = Uint8ClampedArray.from({ length: w * h * 4 }, (_, i) => i % 4 === 3 ? 255 : f(i)); const r = Reader.read({ width: w, height: h, data }, { words: Words.all }); Reader.map(r, {}, { cols: 20 }); Reader.brief(r); }
 console.log("OK imagens sem nada");
