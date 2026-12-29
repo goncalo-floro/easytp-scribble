@@ -14,7 +14,7 @@ Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_tem
 - **Uma lista curta, um mapa em letras, e cada coisa recortada** em PNG sem fundo.
 - **Nada sai do teu computador.** Não usa internet nem nenhuma IA de fora.
 
-Já vem dentro do [Platformer](https://github.com/goncalo-floro/easytp-platformer): na aba Níveis, **A partir de um desenho**.
+Já vem dentro do [Platformer](https://github.com/goncalo-floro/easytp-platformer) (na aba Níveis, **A partir de um desenho**) e do [Sites](https://github.com/goncalo-floro/easytp-sites), que faz uma página inteira a partir das caixas que desenhares.
 
 ## Usar
 

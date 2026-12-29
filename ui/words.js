@@ -16,7 +16,7 @@ globalThis.Words = (() => {
   };
   const SITE = { // a chave é o que isso é numa página do Sites
     menu: "menu menú menü cabeçalho navegação header navbar nav", hero: "título titulo title abertura título titre titel destaque", image: "imagem foto fotografia image picture photo imagen bild", button: "botão botao button botón bouton knopf",
-    cards: "cartão cartões cartoes card cards tarjeta tarjetas carte cartes karte karten serviços servicos services produtos products", gallery: "galeria gallery galería galerie fotos photos imagens images", text: "texto text parágrafo texte sobre about",
+    cards: "cartão cartões cartoes card cards tarjeta tarjetas carte cartes karte karten serviços servicos services produtos products", gallery: "galeria gallery galería galerie fotos photos imagens images", text: "texto text parágrafo texte",
     contact: "contacto contactos contact kontakt formulário email", faq: "perguntas questions faq preguntas fragen", video: "vídeo video filme", footer: "rodapé rodape footer pie fuß",
     numbers: "números numeros numbers chiffres zahlen", quote: "citação citacao frase quote testemunho testimonial cita citation zitat", timeline: "programa agenda horário horario timeline schedule percurso calendário"
   };
