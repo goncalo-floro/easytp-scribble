@@ -14,7 +14,12 @@ globalThis.Words = (() => {
     "^": "espinhos espinho picos pico spikes spike pinchos pincho piques pique stacheln", s: "serra saw sierra scie säge", m: "lama mud barro boue schlamm", b: "armadilha trap trampa piège falle", e: "choque elétrico raio electric shock eléctrico électrique strom",
     c: "caixa caixote crate box caja caisse kiste", l: "elevador lift elevator ascensor ascenseur aufzug", C: "checkpoint controlo", t: "tocha torch antorcha torche fackel", v: "pássaro ave bird pájaro oiseau vogel"
   };
-  const SITE = { menu: "menu menú menü cabeçalho header", hero: "título titulo title abertura título titre titel", image: "imagem foto image picture photo imagen bild", button: "botão botao button botón bouton knopf", cards: "cartão cartões card cards tarjeta tarjetas carte cartes karte karten", gallery: "galeria gallery galería galerie", text: "texto text parágrafo texte", contact: "contacto contactos contact kontakt", faq: "perguntas questions faq preguntas fragen", video: "vídeo video", footer: "rodapé rodape footer pie fuß" };
+  const SITE = { // a chave é o que isso é numa página do Sites
+    menu: "menu menú menü cabeçalho navegação header navbar nav", hero: "título titulo title abertura título titre titel destaque", image: "imagem foto fotografia image picture photo imagen bild", button: "botão botao button botón bouton knopf",
+    cards: "cartão cartões cartoes card cards tarjeta tarjetas carte cartes karte karten serviços servicos services produtos products", gallery: "galeria gallery galería galerie fotos photos imagens images", text: "texto text parágrafo texte sobre about",
+    contact: "contacto contactos contact kontakt formulário email", faq: "perguntas questions faq preguntas fragen", video: "vídeo video filme", footer: "rodapé rodape footer pie fuß",
+    numbers: "números numeros numbers chiffres zahlen", quote: "citação citacao frase quote testemunho testimonial cita citation zitat", timeline: "programa agenda horário horario timeline schedule percurso calendário"
+  };
   const plain = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   const best = words => { const by = new Map(); for (const w of words) { const p = plain(w); if (!by.has(p)) by.set(p, w); } return [...by.values()]; }; // saida e saída são a mesma: fica a que vem primeiro
   const list = set => [...new Set(Object.values(set).flatMap(t => t.split(" ")))], all = best([...list(PLATFORMER), ...list(SITE), ..."lava água gelo chave tesouro árvore casa nuvem lua mola escada canhão vida coração estrela water ice key chest tree house cloud moon spring ladder cannon life heart star agua hielo llave árbol nube eau glace clé arbre nuage wasser eis baum wolke".split(" ")]);

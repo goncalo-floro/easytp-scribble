@@ -13,6 +13,11 @@ easytp.ready.then(async ({ lang: wanted, draft }) => {
   $("undo").onclick = undo; $("redo").onclick = redo; $("file").onclick = () => { settle(); const old = { result: App.result }; welcome(); if (old.result) $("work").firstChild.append(button(L("Voltar ao que tinha", "Back to what I had"), refresh)); }; $("create").onclick = create;
   addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && ["z", "y"].includes(event.key.toLowerCase()) && !/^(INPUT|TEXTAREA)$/.test(event.target.tagName)) { event.preventDefault(); event.key.toLowerCase() === "y" || event.shiftKey ? redo() : undo(); } });
   addEventListener("paste", event => { const file = [...event.clipboardData?.files ?? []].find(f => /^image\//.test(f.type)); if (file) look(URL.createObjectURL(file), ""); }); // uma imagem copiada
+  // Também se pode largar a imagem em cima da página
+  const holds = event => [...event.dataTransfer?.types ?? []].includes("Files");
+  addEventListener("dragover", event => { if (holds(event)) { event.preventDefault(); document.body.classList.add("over"); } });
+  addEventListener("dragleave", event => { if (!event.relatedTarget) document.body.classList.remove("over"); });
+  addEventListener("drop", event => { if (!holds(event)) return; event.preventDefault(); document.body.classList.remove("over"); const file = [...event.dataTransfer.files].find(f => /^image\//.test(f.type)); if (file) look(URL.createObjectURL(file), ""); });
   let saved = null; try { const d = draft && JSON.parse(draft); if (d?.result?.elements) saved = d; } catch { /* um rascunho estragado não impede de começar */ }
   document.body.classList.add("ready");
   if (saved) { App.result = saved.result; App.file = saved.file; App.cols = saved.cols ?? 40; App.last = snapshot(); try { source = await openImage(new URL(saved.file.startsWith("sample:") ? `samples/${saved.file.slice(7)}` : easytp.url(saved.file), document.baseURI).href); } catch { notice(L("A imagem já não está onde estava, mas os nomes ficaram guardados.", "The picture isn't where it was, but the names were kept.")); } }

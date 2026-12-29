@@ -1,7 +1,7 @@
 "use strict";
 // O desenho de um lado, com cada coisa contornada, e os nomes do outro.
 const saying = (pt, en) => lang === "pt" ? pt : en, PENCILS = ["#d8412f", "#1f77b4", "#2f8f4e", "#b8640a", "#7d4fb5", "#c43d84", "#14808a", "#6b6f12"], NS = "http://www.w3.org/2000/svg";
-const svg = (tag, props, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(props)) n.setAttribute(k, v); n.append(...children); return n; };
+const svg = (tag, props, ...children) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(props)) if (v !== undefined) n.setAttribute(k, v); n.append(...children); return n; };
 const things = () => App.result.elements, nameOf = e => Reader.nameOf(e, saying), groups = () => { const out = new Map(); for (const e of things()) { const n = nameOf(e); if (!out.has(n)) out.set(n, []); out.get(n).push(e); } return [...out].sort((a, b) => Boolean(b[1][0].name) - Boolean(a[1][0].name) || b[1].length - a[1].length); };
 const pencil = name => PENCILS[Math.max(0, [...new Set(things().map(nameOf))].indexOf(name)) % PENCILS.length];
 let source = null; // a imagem, já aberta
@@ -14,7 +14,7 @@ async function look(url, file) {
   const work = $("work"); work.className = "looking"; work.replaceChildren(el("p", { role: "status" }, L("A olhar para o desenho...", "Looking at the drawing..."))); await new Promise(r => setTimeout(r, 60));
   try {
     source = await openImage(url); const found = Reader.read(source.g.getImageData(0, 0, source.width, source.height), { words: Words.all });
-    const before = App.result ? [App.last] : []; Object.assign(App, { result: found, file, chosen: null, view: "drawing", past: before, future: [] }); App.cols = squares(found); App.last = snapshot(); refresh(); save(); Tutorial.visit();
+    const before = App.result ? [App.last] : []; Object.assign(App, { result: found, file, chosen: null, view: "drawing", past: before, future: [] }); App.cols = squares(found); App.fresh = true; App.last = snapshot(); refresh(); save(); Tutorial.visit();
     if (!found.elements.length) notice(L("Não encontrei nada neste desenho. Experimenta uma imagem com mais luz, ou com traços mais fortes.", "I found nothing in this drawing. Try a picture with more light, or stronger lines."), 12000);
   } catch { source = null; App.result ? refresh() : welcome(); notice(L("Não consegui abrir esta imagem. Usa PNG, JPG ou WebP.", "I couldn't open this picture. Use PNG, JPG or WebP.")); }
 }
@@ -29,11 +29,17 @@ function welcome() {
 }
 
 // ---------- o desenho ----------
-function frame(e) { const name = nameOf(e), on = App.chosen === e.id, pad = App.result.width / 260, g = svg("g", { class: `thing${on ? " on" : ""}${e.name ? "" : " nameless"}`, tabindex: 0, role: "button", "aria-label": name, style: `--pencil:${pencil(name)}` }, svg("rect", { x: e.x - pad, y: e.y - pad, width: e.w + pad * 2, height: e.h + pad * 2, rx: pad * 1.5 })); const choose = () => { App.chosen = on ? null : e.id; refresh(); }; g.addEventListener("click", choose); g.addEventListener("keydown", event => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); choose(); } }); return g; }
+/** Uma volta à mão à roda de uma caixa: treme um bocadinho, e é sempre a mesma para a mesma coisa. */
+function around(x, y, w, h, own) {
+  let n = own * 7919 + 13; const shake = Math.min(Math.min(w, h) * .09, App.result.width / 170), r = () => { n = (n * 1103515245 + 12345) % 2147483648; return (n / 2147483648 - .5) * 2 * shake; }, at = (u, v) => `${(x + w * u + r()).toFixed(1)} ${(y + h * v + r()).toFixed(1)}`;
+  return `M${at(.03, .12)}Q${at(0, 0)} ${at(.14, 0)}Q${at(.5, -.01)} ${at(.88, 0)}Q${at(1, 0)} ${at(1, .14)}Q${at(1.01, .5)} ${at(1, .86)}Q${at(1, 1)} ${at(.86, 1)}Q${at(.5, 1.01)} ${at(.12, 1)}Q${at(0, 1)} ${at(0, .86)}Q${at(-.01, .5)} ${at(0, .08)}Q${at(.02, -.02)} ${at(.24, -.01)}`;
+}
+function frame(e) { const name = nameOf(e), on = App.chosen === e.id, pad = App.result.width / 260, g = svg("g", { class: `thing${on ? " on" : ""}${e.name ? "" : " nameless"}`, tabindex: 0, role: "button", "aria-label": name, style: `--pencil:${pencil(name)}`, "data-id": e.id }, svg("rect", { x: e.x - pad, y: e.y - pad, width: e.w + pad * 2, height: e.h + pad * 2, rx: pad * 1.5 }), svg("path", { d: around(e.x - pad, e.y - pad, e.w + pad * 2, e.h + pad * 2, e.id), pathLength: e.name ? 1 : undefined })); const choose = () => { App.chosen = on ? null : e.id; refresh(); }; g.addEventListener("click", choose); g.addEventListener("keydown", event => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); choose(); } }); return g; }
 function drawingView() {
   const r = App.result, s = svg("svg", { viewBox: `0 0 ${r.width} ${r.height}`, role: "group", "aria-label": L("O desenho", "The drawing") }), image = svg("image", { width: r.width, height: r.height }); if (source) image.setAttribute("href", source.canvas.width === r.width ? source.url : source.url); s.append(image);
   for (const t of r.texts) s.append(svg("rect", { class: `word ${t.use}`, x: t.x - 2, y: t.y - 2, width: t.w + 4, height: t.h + 4 }));
   for (const e of [...things()].sort((a, b) => b.w * b.h - a.w * a.h)) s.append(frame(e));
+  if (App.fresh) { App.fresh = false; s.classList.add("fresh"); [...s.querySelectorAll(".thing")].forEach((g, i) => g.style.setProperty("--n", things().findIndex(e => e.id === +g.dataset.id) % 40)); }
   return el("div", { className: "sheet" }, s);
 }
 /** Um recorte de uma parte da imagem. Com clear, o fundo fica transparente. */
