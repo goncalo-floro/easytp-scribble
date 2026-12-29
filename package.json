@@ -1,6 +1,6 @@
 {
   "name": "easytp-leveldesign",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Turn a drawing into a short list of named things and a map, reading handwriting offline",
   "repository": "github:goncalo-floro/easytp-leveldesign",
   "homepage": "https://goncalo-floro.github.io/easytp-leveldesign/",

@@ -216,13 +216,18 @@ globalThis.Reader = (() => {
   }
   /** Um mapa de letras. letters diz a letra de cada nome; o que não tiver letra não entra. solid são as que enchem os quadrados todos. */
   function map(result, letters, { cols = 40, solid = "#=", say } = {}) {
-    const unit = result.width / cols, rows = Math.max(1, Math.round(result.height / unit)), grid = Array.from({ length: rows }, () => Array(cols).fill("."));
+    const unit = result.width / cols, rows = Math.max(1, Math.round(result.height / unit) + 1), grid = Array.from({ length: rows }, () => Array(cols).fill("."));
     const list = result.elements.map(e => [e, letters[nameOf(e, say)]]).filter(([, l]) => l).sort((a, b) => solid.includes(b[1]) - solid.includes(a[1]));
-    const sorted = f => list.filter(([, l]) => solid.includes(l)).map(([e]) => f(e)).sort((a, b) => a - b), tops = sorted(e => e.y), ends = sorted(e => e.y + e.h), level = (y, list = tops) => list.find(t => y - t < unit * .6); // uma folha torta não faz degraus no chão
+    const sorted = f => list.filter(([, l]) => solid.includes(l)).map(([e]) => f(e)).sort((a, b) => a - b), tops = sorted(e => e.y), ends = sorted(e => e.y + e.h), level = (y, list = tops) => list.find(t => y - t < unit * .4); // uma folha torta não faz degraus no chão
+    // Onde começa a primeira linha: o sítio que menos estica o desenho e não põe à mesma altura o que estava em alturas diferentes
+    const heights = [...new Set(tops.map(y => level(y) / unit))], cost = by => heights.reduce((sum, h, i) => sum + (h + by - Math.round(h + by)) ** 2 + (i && Math.round(h + by) === Math.round(heights[i - 1] + by) ? 1 : 0), by / 100), by = Array.from({ length: 20 }, (_, i) => i / 20).reduce((best, b) => cost(b) < cost(best) - 1e-9 ? b : best, 0), row = y => clamp(Math.round(level(y) / unit + by), 0, rows - 1);
     for (const [e, l] of list) {
-      if (solid.includes(l)) { const x0 = Math.round(e.x / unit), x1 = Math.max(x0 + 1, Math.round((e.x + e.w) / unit)), y0 = clamp(Math.round(level(e.y) / unit), 0, rows - 1), y1 = l === "=" ? y0 + 1 : Math.max(y0 + 1, Math.round(level(e.y + e.h, ends) / unit)); // de uma prancha só conta a parte de cima
+      if (solid.includes(l)) { const x0 = Math.round(e.x / unit), x1 = Math.max(x0 + 1, Math.round((e.x + e.w) / unit)), y0 = row(e.y), y1 = l === "=" ? y0 + 1 : Math.max(y0 + 1, Math.round(level(e.y + e.h, ends) / unit + by)); // de uma prancha só conta a parte de cima
         for (let y = y0; y < Math.min(rows, y1); y++) for (let x = Math.max(0, x0); x < Math.min(cols, x1); x++) grid[y][x] = l; }
-      else { let x = clamp(Math.floor((e.x + e.w / 2) / unit), 0, cols - 1), y = clamp(Math.floor((e.y + e.h - unit * .3) / unit), 0, rows - 1); while (y > 0 && solid.includes(grid[y][x])) y--; grid[y][x] = l; }
+      else { let x = clamp(Math.floor((e.x + e.w / 2) / unit), 0, cols - 1), y = clamp(Math.floor((e.y + e.h) / unit - .3 + by), 0, rows - 1);
+        const under = list.filter(([s, k]) => solid.includes(k) && s.x <= e.x + e.w / 2 && s.x + s.w >= e.x + e.w / 2 && s.y > e.y + e.h - unit * .5).sort((a, b) => a[0].y - b[0].y)[0]?.[0], gap = under ? (under.y - e.y - e.h) / unit : 9;
+        if (gap < 2) y = Math.max(0, row(under.y) - 1 - Math.max(0, Math.round(gap - .15))); // conta-se a partir do que está por baixo
+        while (y > 0 && solid.includes(grid[y][x])) y--; grid[y][x] = l; }
     }
     return grid.map(r => r.join(""));
   }
