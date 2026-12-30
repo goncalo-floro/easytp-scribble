@@ -2,7 +2,7 @@
 
 Uma ferramenta para o [Easy Templates](https://github.com/goncalo-floro/easy_templates) que olha para um desenho e o passa a palavras. Separa cada coisa, lê o que escreveste à mão, e usa esses textos como nomes. Serve para o que desenhares: um nível, uma página, um esquema.
 
-### [▶ Abrir o Rabisco](https://goncalo-floro.github.io/easytp-scribble/)
+### [▶ Abrir o Rabisco](https://goncalo-floro.github.io/easytp-scribble/) · [Instalar no Claude](https://claude.ai/customize/plugins/id/fe051531-e8ee-48fb-8069-2360e717c3d1%40anthropic-plugin-directory?via=directory)
 
 ![Um desenho com cada coisa separada e com o nome dela](demo/interface.png)
 
