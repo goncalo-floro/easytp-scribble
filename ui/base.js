@@ -25,9 +25,9 @@ function settle() {
   App.past.push(App.last); App.past.splice(0, App.past.length - 100); App.future = []; App.last = now; buttons(); save();
 }
 function restore(text) { Object.assign(App, JSON.parse(text)); App.last = text; refresh(); save(); }
-function undo() { settle(); if (App.past.length) { App.future.push(App.last); restore(App.past.pop()); } }
+function undo() { if (!App.last) return; settle(); if (App.past.length) { App.future.push(App.last); restore(App.past.pop()); } }
 function redo() { settle(); if (App.future.length) { App.past.push(App.last); restore(App.future.pop()); } }
 const draftOf = () => JSON.stringify({ result: App.result, file: App.file, cols: App.cols, seen: Tutorial.seen });
 function save() { clearTimeout(saving); saving = setTimeout(() => easytp.save(draftOf()), 800); }
-const buttons = () => { $("undo").disabled = !App.past.length && snapshot() === App.last; $("redo").disabled = !App.future.length; };
+const buttons = () => { $("undo").disabled = !App.last || !App.past.length && snapshot() === App.last; $("redo").disabled = !App.future.length; };
 const notice = (text, time = 6000) => { $("notice").textContent = text; clearTimeout(notice.timer); notice.timer = setTimeout(() => { $("notice").textContent = ""; }, time); };
