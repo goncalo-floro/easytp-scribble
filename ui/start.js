@@ -7,7 +7,8 @@ const tutorialSteps = () => ({ drawing: [
   [at("#view-map"), L("Também em quadrados", "Also in squares"), L("Serve para fazer um nível no Platformer.", "Good for making a level in Platformer.")],
   [at("#create"), L("Leva tudo", "Take it all"), L("A lista, o mapa e cada coisa recortada.", "The list, the map and each thing cut out.")]
 ] });
-easytp.ready.then(async ({ lang: wanted, draft }) => {
+easytp.ready.then(async ({ lang: wanted, draft, can }) => {
+  App.can = can ?? [];
   lang = ["pt", ...LANGS].includes(wanted) ? wanted : "en"; document.documentElement.lang = lang === "pt" ? "pt-PT" : lang; $("brand").textContent = document.title = lang === "pt" ? "Rabisco" : "Scribble";
   for (const [id, text] of Object.entries({ undo: L("Desfazer", "Undo"), redo: L("Refazer", "Redo"), file: L("Outro desenho", "Another drawing"), help: L("Tutorial", "Tutorial"), create: L("Exportar", "Export") })) $(id).append(text);
   $("undo").onclick = undo; $("redo").onclick = redo; $("file").onclick = () => { settle(); const old = { result: App.result }; welcome(); if (old.result) $("work").firstChild.append(button(L("Voltar ao que tinha", "Back to what I had"), refresh)); }; $("create").onclick = create;

@@ -83,8 +83,17 @@ function wordsPanel() {
 function refresh() {
   settle(); if (!App.result) return welcome(); const work = $("work"), side = work.querySelector(".side")?.scrollTop ?? 0; work.className = "open"; const all = groups();
   work.replaceChildren(el("div", { className: "table" }, el("div", { className: "bar views", role: "group", "aria-label": L("O que se vê", "What is shown") }, [["drawing", L("Desenho", "Drawing")], ["map", L("Mapa", "Map")]].map(([id, name]) => button(name, () => { App.view = id; refresh(); }, "", { "aria-pressed": String(App.view === id), id: `view-${id}` }))), App.view === "map" ? mapView() : drawingView()),
-    el("div", { className: "side" }, chosenPanel(), el("section", { className: "names" }, el("h2", {}, L("Os nomes", "The names")), el("ul", {}, all.map(group)), !all.length && el("p", {}, L("Ainda não há nada.", "Nothing yet."))), wordsPanel()));
+    el("div", { className: "side" }, chosenPanel(), el("section", { className: "names" }, el("h2", {}, L("Os nomes", "The names")), el("ul", {}, all.map(group)), !all.length && el("p", {}, L("Ainda não há nada.", "Nothing yet."))), usePanel(all), wordsPanel()));
   work.querySelector(".side").scrollTop = side; buttons();
+}
+/** O desenho segue para outra ferramenta com os nomes já certos, sem se voltar a ler. */
+function usePanel(all) {
+  if (!App.can?.includes("pass") || !all.length || !source) return null; const to = (id, text) => button(text, () => pass(id), "", { id: `to-${id}` });
+  return el("section", { className: "use" }, el("h2", {}, L("Fazer com este desenho", "Make with this drawing")), el("div", { className: "bar" }, to("platformer", L("Um jogo de plataformas", "A platform game")), to("topdown", L("Um jogo visto de cima", "A top-down game")), to("sites", L("Um site", "A website"))));
+}
+async function pass(to) {
+  settle(); const r = App.result, c = el("canvas", { width: r.width, height: r.height }); c.getContext("2d").drawImage(source.canvas, 0, 0, r.width, r.height); const picture = await new Promise(done => c.toBlob(done, "image/png"));
+  clearTimeout(saving); easytp.save(draftOf()); if (!await easytp.pass(to, r, { "drawing.png": picture })) notice(L("Não consegui passar para lá: este browser não deixa guardar. Experimenta fora do modo privado.", "I couldn't take it there: this browser won't store it. Try outside private mode."), 9000);
 }
 async function create() {
   if (!App.result) return pick(); settle(); const [rows, by] = mapRows(), say = saying, files = { "drawing.json": Export.text(Reader.brief(App.result, { say })), "map.txt": Export.mapText(rows, by, say), "README.md": Export.readme(say) }, slug = t => Words.plain(t).replace(/ /g, "-") || "x", taken = {};

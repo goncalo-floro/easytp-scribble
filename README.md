@@ -29,6 +29,10 @@ Ou sem a app:
 npx github:goncalo-floro/easytp-scribble map desenho.jpg --cols 40
 ```
 
+## Com as outras ferramentas
+
+Com os nomes certos, "Fazer com este desenho" abre-o já lido no [Platformer](https://github.com/goncalo-floro/easytp-platformer), no [Top-Down](https://github.com/goncalo-floro/easytp-topdown) ou no [Sites](https://github.com/goncalo-floro/easytp-sites). Tudo fica no teu browser.
+
 ## Para uma IA
 
 Em vez de abrir a imagem, lê umas linhas de texto. Está tudo no [GUIDE.md](GUIDE.md).
