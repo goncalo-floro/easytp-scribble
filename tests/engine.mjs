@@ -47,5 +47,5 @@ const home = mkdtempSync(path.join(tmpdir(), "scribble-")), run = (...a) => { co
 let r = run("map", at("legenda.png"), "--cols", "40"); assert.equal(r.code, 0, r.text); assert.match(r.text, /^#{40}$/m); assert.match(r.text, /o\.o/); assert.match(r.text, /P {2}herói/);
 r = run("read", at("paint.png"), "--names", "moeda=joia"); assert.match(r.text, /"joia": \{ "is": "yellow circle"/); JSON.parse(r.text.replace(/^(aviso|warning).*$/gm, ""));
 r = run("new", at("papel.jpg")); assert.equal(r.code, 0, r.text); for (const f of ["drawing.json", "map.txt", "README.md"]) assert.ok(existsSync(path.join(home, "papel", f)), f);
-assert.equal(run("read", "nada.png").code, 1); assert.match(run("help").text, /scribble\.mjs map/); console.log("OK comando");
+assert.equal(run("read", "nada.png").code, 1); assert.match(run("help", "guide").text, /scribble\.mjs map/); console.log("OK comando");
 if (wrong.length) { console.log(wrong.join("\n")); process.exit(1); }

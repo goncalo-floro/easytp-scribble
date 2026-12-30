@@ -7,4 +7,4 @@ This tool turns a drawing into words. Don't open the picture: the tool looks at 
 3. If it warns that it read a text badly, open the small picture it names, not the drawing, and run it again with `--names 3=lava`. Things without a name keep their color and shape, and get one with `--names "red circle=enemy"`.
 4. `TOOL new drawing.jpg FOLDER` saves everything in a folder, if the person wants to keep it.
 
-It takes PNG and JPG: photos of paper, drawings made on a computer, and pixel art. `TOOL help` has the rest, and you rarely need it.
+It takes PNG and JPG: photos of paper, drawings made on a computer, and pixel art. `TOOL help guide` has the rest, and you rarely need it.

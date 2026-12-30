@@ -2,11 +2,23 @@
   "easytp": 1,
   "id": "scribble",
   "name": { "pt": "Rabisco", "en": "Scribble" },
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": {
     "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
     "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."
   },
   "bases": { "data": { "pt": "Lista, mapa e recortes", "en": "List, map and cutouts" } },
-  "options": {}
+  "options": {},
+  "can": [
+    {"pt": "Ler um desenho ou uma fotografia de um papel", "en": "Read a drawing or a photo of paper"},
+    {"pt": "Dizer o que lá está: nome, cor, forma e sítio", "en": "Say what is there: name, color, shape and place"},
+    {"pt": "Ler letra escrita à mão, sem internet", "en": "Read handwriting, without internet"},
+    {"pt": "Passar o desenho a um mapa de letras, para um nível", "en": "Turn the drawing into a map of letters, for a level"}
+  ],
+  "commands": {
+    "read": {"use": {"pt": "DESENHO.jpg", "en": "DRAWING.jpg"}, "about": {"pt": "Dizer as coisas que estão no desenho", "en": "List the things in the drawing"}, "first": true, "options": {"--cols": {"arg": "40", "about": {"pt": "Sítios em quadrados, com 40 de largura, em vez de pontos", "en": "Places in squares, 40 wide, instead of pixels"}}, "--names": {"arg": "\"X=Y\"", "about": {"pt": "Quando o desenho não foi bem lido: a coisa X é Y", "en": "When the drawing was misread: thing X is Y"}}, "--words": {"arg": {"pt": "lava,mola", "en": "lava,spring"}, "about": {"pt": "Palavras que se esperam, para acertar mais", "en": "Words to expect, to get more right"}}}, "examples": [{"pt": "read desenho.jpg", "en": "read drawing.jpg"}, {"pt": "read desenho.jpg --cols 40", "en": "read drawing.jpg --cols 40"}]},
+    "map": {"use": {"pt": "DESENHO.jpg", "en": "DRAWING.jpg"}, "about": {"pt": "Passar o desenho a um mapa de letras", "en": "Turn the drawing into a map of letters"}, "options": {"--cols": {"arg": "40", "about": {"pt": "Largura do mapa", "en": "Width of the map"}}, "--legend": {"arg": "X=lava", "about": {"pt": "Escolher a letra de uma coisa", "en": "Choose the letter for a thing"}}, "--names": {"arg": "\"X=Y\"", "about": {"pt": "Quando o desenho não foi bem lido: a coisa X é Y", "en": "When the drawing was misread: thing X is Y"}}, "--words": {"arg": {"pt": "lava,mola", "en": "lava,spring"}, "about": {"pt": "Palavras que se esperam", "en": "Words to expect"}}}, "examples": [{"pt": "map desenho.jpg --cols 40", "en": "map drawing.jpg --cols 40"}]},
+    "new": {"use": {"pt": "DESENHO.jpg [PASTA]", "en": "DRAWING.jpg [FOLDER]"}, "about": {"pt": "Guardar a lista e o mapa numa pasta", "en": "Save the list and the map in a folder"}, "first": true, "options": {"--name": {"arg": {"pt": "NOME", "en": "NAME"}, "about": {"pt": "Outro nome para o projeto", "en": "Another name for the project"}}, "--cols": {"arg": "40", "about": {"pt": "Largura do mapa", "en": "Width of the map"}}, "--names": {"arg": "\"X=Y\"", "about": {"pt": "Quando o desenho não foi bem lido: a coisa X é Y", "en": "When the drawing was misread: thing X is Y"}}}, "examples": [{"pt": "new desenho.jpg", "en": "new drawing.jpg"}]},
+    "check": {"use": {"pt": "DESENHO.jpg", "en": "DRAWING.jpg"}, "about": {"pt": "Dizer se o desenho se lê bem", "en": "Say whether the drawing reads well"}, "examples": [{"pt": "check desenho.jpg", "en": "check drawing.jpg"}]}
+  }
 }

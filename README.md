@@ -19,8 +19,9 @@ Já vem dentro do [Platformer](https://github.com/goncalo-floro/easytp-platforme
 ## Usar
 
 ```bash
-easytp install goncalo-floro/easytp-scribble
+easytp install scribble
 easytp scribble                       # abre a interface
+easytp help scribble                  # os comandos todos
 ```
 
 Ou sem a app:
