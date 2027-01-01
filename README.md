@@ -32,7 +32,7 @@ npx github:goncalo-floro/easytp-scribble map desenho.jpg --cols 40
 
 ## Com as outras ferramentas
 
-Com os nomes certos, "Fazer com este desenho" abre-o já lido no [Platformer](https://github.com/goncalo-floro/easytp-platformer), no [Top-Down](https://github.com/goncalo-floro/easytp-topdown) ou no [Sites](https://github.com/goncalo-floro/easytp-sites). Tudo fica no teu browser.
+Com os nomes certos, "Fazer com este desenho" abre-o já lido no [Platformer](https://github.com/goncalo-floro/easytp-platformer), no [Top-Down](https://github.com/goncalo-floro/easytp-topdown), na [Novela](https://github.com/goncalo-floro/easytp-novel) ou no [Sites](https://github.com/goncalo-floro/easytp-sites). Tudo fica no teu browser.
 
 ## Para uma IA
 

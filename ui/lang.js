@@ -7,6 +7,7 @@ globalThis.TEXTS = {
   "Não consegui passar para lá: este browser não deixa guardar. Experimenta fora do modo privado.": ["No he podido llevarlo: este navegador no deja guardar. Prueba fuera del modo privado.", "Impossible de l'emporter : ce navigateur ne permet pas d'enregistrer. Essaie hors de la navigation privée.", "Das hat nicht geklappt: Dieser Browser lässt kein Speichern zu. Versuche es außerhalb des privaten Modus."],
   "Um jogo de plataformas": ["Un juego de plataformas", "Un jeu de plateforme", "Ein Plattformspiel"],
   "Um jogo visto de cima": ["Un juego visto desde arriba", "Un jeu vu du dessus", "Ein Spiel von oben gesehen"],
+  "Uma visual novel": ["Una novela visual", "Un visual novel", "Eine Visual Novel"],
   "Um site": ["Una web", "Un site", "Eine Website"],
   "A olhar para o desenho...": ["Mirando el dibujo...", "Je regarde le dessin...", "Die Zeichnung wird angesehen..."],
   "Não encontrei nada neste desenho. Experimenta uma imagem com mais luz, ou com traços mais fortes.": ["No encontré nada en este dibujo. Prueba una imagen con más luz o con trazos más fuertes.", "Je n'ai rien trouvé dans ce dessin. Essaie une image plus claire, ou avec des traits plus forts.", "In dieser Zeichnung wurde nichts gefunden. Versuche ein helleres Bild oder kräftigere Striche."],

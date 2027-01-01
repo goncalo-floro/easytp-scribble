@@ -2,7 +2,7 @@
   "easytp": 1,
   "id": "scribble",
   "name": { "pt": "Rabisco", "en": "Scribble" },
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": {
     "pt": "Olha para um desenho, separa cada coisa e usa os textos escritos à mão como nomes. Sai uma lista curta e um mapa.",
     "en": "Looks at a drawing, separates each thing and uses handwritten text as names. Out come a short list and a map."

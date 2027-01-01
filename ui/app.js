@@ -89,7 +89,7 @@ function refresh() {
 /** O desenho segue para outra ferramenta com os nomes já certos, sem se voltar a ler. */
 function usePanel(all) {
   if (!App.can?.includes("pass") || !all.length || !source) return null; const to = (id, text) => button(text, () => pass(id), "", { id: `to-${id}` });
-  return el("section", { className: "use" }, el("h2", {}, L("Fazer com este desenho", "Make with this drawing")), el("div", { className: "bar" }, to("platformer", L("Um jogo de plataformas", "A platform game")), to("topdown", L("Um jogo visto de cima", "A top-down game")), to("sites", L("Um site", "A website"))));
+  return el("section", { className: "use" }, el("h2", {}, L("Fazer com este desenho", "Make with this drawing")), el("div", { className: "bar" }, to("platformer", L("Um jogo de plataformas", "A platform game")), to("topdown", L("Um jogo visto de cima", "A top-down game")), to("novel", L("Uma visual novel", "A visual novel")), to("sites", L("Um site", "A website"))));
 }
 async function pass(to) {
   settle(); const r = App.result, c = el("canvas", { width: r.width, height: r.height }); c.getContext("2d").drawImage(source.canvas, 0, 0, r.width, r.height); const picture = await new Promise(done => c.toBlob(done, "image/png"));
